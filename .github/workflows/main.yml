@@ -35,7 +35,9 @@ jobs:
           mkdir project
           ZIP=$(find . -maxdepth 1 -type f -name '*.zip*' | head -n 1)
           unzip -q "$ZIP" -d project
+          touch project/.env.example
 
       - name: Build APK
         run: gradle -p project :app:assembleDebug
+        
         
