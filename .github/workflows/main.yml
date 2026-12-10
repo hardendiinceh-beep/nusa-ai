@@ -37,5 +37,5 @@ jobs:
           unzip -q "$ZIP" -d project
 
       - name: Build APK
-        run: gradle -p project :app:assembleDebug
+        run: gradle -p project :app:assembleDebug.
         
