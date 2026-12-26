@@ -29,14 +29,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
-
+      
       - name: Extract project
         run: |
-          mkdir project
-          ZIP=$(find . -maxdepth 1 -type f -name '*.zip*' | head -n 1)
-          test -n "$ZIP"
-          unzip -q "$ZIP" -d project
-          touch project/.env.example
+            mkdir project
+            ZIP=$(find . -maxdepth 1 -type f -name '*.zip' | head -n 1)
+            test -n "$ZIP"
+            unzip -q "$ZIP" -d project
+            if [ -f project/nusa-ai/settings.gradle.kts ]; then
+              cp -a project/nusa-ai/. project/
+              rm -rf project/nusa-ai
+            fi
+            touch project/.env.example
 
       - name: Generate Debug Keystore
         run: |
